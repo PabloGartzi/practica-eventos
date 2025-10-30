@@ -73,7 +73,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     /* EVENTOS */
     // delegación
+    // Delegación de eventos: controla clicks tanto en los botones del menú como en las imágenes relacionadas
     document.addEventListener('click', (ev) => {
+        // Evento: click en un botón del menú
         if(ev.target.matches('.container #menu_inicio li button')){
             const tag = ev.target.id;
             setTagActual(tag);
@@ -81,6 +83,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const imagenesFiltradas = filtrarImagenes(tag);
             pintarImagenes(tag, imagenesFiltradas[0].id, imagenesFiltradas);
         }
+        // Evento: click en una imagen relacionada
         else if(ev.target.matches('.container #img_relacionadas figure img')){
             const tag = getTagActual();
             const imagenesFiltradas = filtrarImagenes(tag);
@@ -89,6 +92,11 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     /* FUNCIONES */
+
+    /**
+     * Genera dinámicamente el menú de botones a partir de los tags de todas las imágenes (Sin repetir tags).
+     * returns {void}
+     */
     const pintarMenu = () => {
         //Creamos el array de tags
         let arrayTags = [];
@@ -108,6 +116,14 @@ document.addEventListener('DOMContentLoaded', () => {
         menu.append(fragment)
     }
 
+
+    /**
+     * Muestra la imagen principal y las imágenes relacionadas según el tag seleccionado.
+     * param {string} tag - Etiqueta seleccionada.
+     * param {number} idImagen - ID de la imagen principal.
+     * param {Imagen[]} imgFiltradas - Lista de imágenes filtradas por tag.
+     * returns {void}
+     */
     const pintarImagenes = (tag, idImagen, imgFiltradas) => {
         /* ================================ VACIAMOS PRIMERO LAS ANTERIORES IMAGENES Y LA FRASE ================================= */
         vaciarFotos();
@@ -137,38 +153,71 @@ document.addEventListener('DOMContentLoaded', () => {
 
     }
     
+
+    /**
+     * Actualiza el párrafo que indica el número de imágenes encontradas para un tag.
+     * param {string} tag - Etiqueta seleccionada.
+     * returns {void}
+     */
     const pintarParrafoImagenes = (tag) => {
         numImagenes = filtrarImagenes(tag).length;
         parrafoNumeroImagenes.textContent = `Se han encontrado ${numImagenes} imagenes de la clase ${tag}`;
     }
 
+    /**
+     * Filtra las imágenes por una etiqueta específica.
+     * param {string} tag - Etiqueta por la que se filtrarán las imágenes.
+     * returns {Imagen[]} Lista de imágenes que contienen el tag.
+     */
     const filtrarImagenes = (tag) => {
         return arrayImagenes.filter((imagen) => imagen.tags.includes(tag));
     }
 
+    /**
+     * Inserta la imagen principal en el contenedor principal.
+     * param {HTMLElement} newFigure - Figura HTML con la imagen principal.
+     * returns {void}
+     */
     const pintarImagenInicio = (newFigure) => {
         imagenPrincipal.append(newFigure);
     }
 
+    /**
+     * Inserta las imágenes relacionadas (secundarias) en su contenedor.
+     * returns {void}
+     */
     const pintarImagenesSecundarias = () => {
         imagenesSecundarias.append(fragment);
     }
 
+    /**
+     * Limpia los contenedores de imágenes antes de introducir nuevas.
+     * returns {void}
+     */
     const vaciarFotos = () => {
         imagenPrincipal.innerHTML = "";
         imagenesSecundarias.innerHTML = "";
     }
 
+    /**
+     * Devuelve la etiqueta tag actualmente seleccionada.
+     * returns {string} Tag actual.
+     */
     const getTagActual = () => {
         return tagActual;
     }
 
+    /**
+     * Establece el tag actual seleccionado.
+     * param {string} tag - Tag seleccionado.
+     * returns {void}
+     */
     const setTagActual = (tag) => {
         tagActual = tag;
     }
+
+
     /* INVOCACIÓN A LAS FUNCIONES */
     pintarMenu();
-
-
 });
 

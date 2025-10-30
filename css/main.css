@@ -98,6 +98,10 @@ footer{
     font-size: 2rem;
 }
 
+#img_principal img{
+    border-radius: 25px;
+}
+
 #img_relacionadas{
     display: flex;
     flex-wrap: wrap;
@@ -114,6 +118,7 @@ footer{
 
 #img_relacionadas img{
     width: 90%;
+    border-radius: 15px;
 }
 
 /* ===============================
